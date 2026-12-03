@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+__MACOSX/
+._*
+.DS_Store
+~$*.docx
+Class_XII_CS_Project_Law_Firm_Management_System_Dark.docx
+Class_XII_CS_Project_Law_Firm_Management_System.docx
