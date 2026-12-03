@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Law Firm Management System — Garcia-Thomas-Lee Law Firm</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --navy: #1b365d;
+      --teal: #0e5a6f;
+      --text: #1f2937;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent-soft: #eff6ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #1b365d 0%, #0e5a6f 100%);
+      color: #ffffff;
+      padding: 4rem 1.5rem 3.5rem;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 1rem;
+    }
+    header h1 {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+    header p {
+      max-width: 720px;
+      margin: 0 auto 1.75rem;
+      color: #e2e8f0;
+      font-size: 1.05rem;
+    }
+    .btn-row {
+      display: flex;
+      gap: 0.85rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.72rem 1.35rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-primary { background: #ffffff; color: var(--navy); }
+    .btn-outline { background: rgba(255,255,255,0.12); color: #ffffff; border: 1px solid rgba(255,255,255,0.45); }
+
+    main { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1rem;
+      margin-top: -3.2rem;
+      margin-bottom: 2.75rem;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+    .stat-val { font-size: 1.75rem; font-weight: 800; color: var(--navy); }
+    .stat-lbl { font-size: 0.88rem; color: var(--muted); margin-top: 0.2rem; }
+
+    section { margin-bottom: 3rem; }
+    h2 {
+      font-size: 1.55rem;
+      color: var(--navy);
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 0.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .card h3 { color: var(--teal); font-size: 1.12rem; margin-bottom: 0.6rem; }
+    .card p, .card li { color: var(--text); font-size: 0.95rem; }
+    .card ul { padding-left: 1.2rem; margin-top: 0.5rem; }
+    .card li { margin-bottom: 0.35rem; }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      background: #f1f5f9;
+      color: #1e3a8a;
+      padding: 0.12rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+    pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 1.1rem 1.25rem;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      gap: 1.4rem;
+    }
+    @media (max-width: 520px) {
+      .gallery { grid-template-columns: 1fr; }
+    }
+    .shot {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .shot:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
+    }
+    .shot img { display: block; width: 100%; height: auto; }
+    .shot figcaption {
+      padding: 0.8rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--teal);
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.86);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 88vh;
+      border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="badge">Class XII Computer Science (083) &bull; 2026–27</div>
+    <h1>Law Firm Management System</h1>
+    <p>
+      <strong>Garcia-Thomas-Lee Law Firm</strong> — A modular Python &amp; MySQL console application
+      with a <code>rich</code> terminal UI for managing lawyers, client cases, court hearings, and
+      automated financial-year accounting.
+    </p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://github.com/IGoByManyNames-design/Law-Firm-Management-System-" target="_blank">View Source on GitHub</a>
+      <a class="btn btn-outline" href="./Class_XII_CS_Project_Law_Firm_Management_System_Final.docx" download>Download Project Report (.docx)</a>
+      <a class="btn btn-outline" href="#screens">Output Screens</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="stats">
+      <div class="stat-card"><div class="stat-val">3</div><div class="stat-lbl">Interactive Portals</div></div>
+      <div class="stat-card"><div class="stat-val">25</div><div class="stat-lbl">Lawyers in Database</div></div>
+      <div class="stat-card"><div class="stat-val">63</div><div class="stat-lbl">Tracked Client Cases</div></div>
+      <div class="stat-card"><div class="stat-val">145</div><div class="stat-lbl">Court Hearings</div></div>
+      <div class="stat-card"><div class="stat-val">6</div><div class="stat-lbl">Python Modules</div></div>
+    </div>
+
+    <section>
+      <h2>Three-Portal System Architecture</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. Lawyer Portal (<code>lawyers.py</code>)</h3>
+          <p>Personalized self-service portal for firm lawyers.</p>
+          <ul>
+            <li>Sign in using Employee ID (e.g. <code>L001</code>)</li>
+            <li>Live KPI dashboard (Position, Open/Closed Cases, Case Bonus)</li>
+            <li>Inspect full employment card and filter assigned cases</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>2. Manager Portal (<code>manager.py</code>)</h3>
+          <p>Central administrative dashboard for firm operations.</p>
+          <ul>
+            <li>Onboard, promote/demote, view, or terminate lawyers</li>
+            <li>File new cases across District, High &amp; Supreme Courts</li>
+            <li>Assign up to 4 lawyers/case with seniority &amp; workload caps</li>
+            <li>Log adjourned hearings or close cases as Won/Lost</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>3. Finance Portal (<code>finance.py</code>)</h3>
+          <p>Automated Indian Financial Year (Apr 1 – Mar 31) engine.</p>
+          <ul>
+            <li>Calculates signing fees &amp; court-weighted win earnings</li>
+            <li>Computes per-hearing team expenses &amp; position bonuses</li>
+            <li>Firm-wide &amp; per-case Assets, Liabilities, and Net Profit/Loss</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>MySQL Database Design (<code>project</code>)</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3><code>lawyers</code> Table</h3>
+          <p>Primary Key: <code>emp_id</code>. Stores name, joining date, position (Paralegal to Name Partner), base salary (Rs. 5L – 40L), computed <code>case_bonus</code>, availability flag, and career won/lost counts.</p>
+        </div>
+        <div class="card">
+          <h3><code>cases</code> Table</h3>
+          <p>Primary Key: <code>case_no</code>. Tracks client name, status (<code>Open</code>, <code>Unassigned</code>, <code>Closed</code>), and up to 4 foreign-key lawyer slots (<code>lead_lawyer_id</code> through <code>lawyer_4</code>).</p>
+        </div>
+        <div class="card">
+          <h3><code>hearings</code> Table</h3>
+          <p>Primary Key: <code>hearing_id</code> (AUTO_INCREMENT). Foreign Key <code>case_no</code> with <code>ON DELETE CASCADE</code>. Tracks hearing date, sequence number, verdict, city venue, court level, and completion status.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="screens">
+      <h2>Output Screens (Click any image to enlarge)</h2>
+      <div class="gallery">
+        <figure class="shot"><img src="assets/screenshots/01_main_menu.png" alt="Main Menu"><figcaption>Figure 1: Application Launch &amp; Main Menu</figcaption></figure>
+        <figure class="shot"><img src="assets/screenshots/02_lawyer_dashboard.png" alt="Lawyer Dashboard"><figcaption>Figure 2: Lawyer Portal Sign-In &amp; Dashboard (L001)</figcaption></figure>
+        <figure class="shot"><img src="assets/screenshots/03_lawyer_record_cases.png" alt="Lawyer Record"><figcaption>Figure 3: Lawyer Record Card &amp; Assigned Open Cases</figcaption></figure>
+        <figure class="shot"><img src="assets/screenshots/04_manager_dashboard.png" alt="Manager Dashboard"><figcaption>Figure 4: Manager Portal Live Firm Overview Dashboard</figcaption></figure>
+        <figure class="shot"><img src="assets/screenshots/05_view_all_lawyers.png" alt="All Lawyers"><figcaption>Figure 5: View All Lawyers Sorted by Position</figcaption></figure>
+        <figure class="shot"><img src="assets/screenshots/06_manage_lawyer.png" alt="Manage Lawyer"><figcaption>Figure 6: Manage Lawyer Profile &amp; Actions (L006)</figcaption></figure>
+        <figure class="shot"><img src="assets/screenshots/07_view_unassigned_cases.png" alt="Unassigned Cases"><figcaption>Figure 7: Unassigned Cases Table in Manager Portal</figcaption></figure>
+        <figure class="shot"><img src="assets/screenshots/08_case_hearings.png" alt="Case Hearings"><figcaption>Figure 8: Case Hearings History for Case C-101</figcaption></figure>
+        <figure class="shot"><img src="assets/screenshots/09_finance_dashboard.png" alt="Finance Dashboard"><figcaption>Figure 9: Finance Portal Financial Year Snapshot</figcaption></figure>
+        <figure class="shot"><img src="assets/screenshots/10_case_finance.png" alt="Case Finance"><figcaption>Figure 10: Case Financial Overview for Case C-101</figcaption></figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>How to Run Locally</h2>
+      <pre>git clone https://github.com/IGoByManyNames-design/Law-Firm-Management-System-.git
+cd Law-Firm-Management-System-/cs_project_final/cs_project_final
+pip install mysql-connector-python rich
+mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS project;"
+mysql -u root -p project &lt; project_backup.sql
+python main.py</pre>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightbox-img" src="" alt="Enlarged screenshot" />
+  </div>
+
+  <footer>
+    Law Firm Management System &bull; Class XII Computer Science (083) Project &bull; 2026–27
+  </footer>
+
+  <script>
+    document.querySelectorAll('.shot img').forEach(img => {
+      img.addEventListener('click', () => {
+        document.getElementById('lightbox-img').src = img.src;
+        document.getElementById('lightbox').classList.add('open');
+      });
+    });
+  </script>
+</body>
+</html>
